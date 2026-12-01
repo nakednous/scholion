@@ -109,6 +109,13 @@ try {
   check('the generator resolves and imports from a production-only install',
     ['parseSources', 'validate', 'render', 'build'].every((name) => typeof generator[name] === 'function'),
     Object.keys(generator).join(' '));
+
+  // The probe subpath is what a site's browser gate imports; it must resolve
+  // from the packed install too, or a probe would work only beside the source.
+  const probe = await import(pathToFileURL(require.resolve(`${pkg.name}/probe`)).href);
+  check('the probe resolves and imports from a production-only install',
+    ['launch', 'check', 'results', 'sleep', 'k', 'opt'].every((name) => typeof probe[name] !== 'undefined'),
+    Object.keys(probe).join(' '));
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }

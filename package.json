@@ -20,7 +20,8 @@
   ],
   "exports": {
     "./manifest.json": "./dist/manifest.json",
-    "./generator": "./src/generator/index.js"
+    "./generator": "./src/generator/index.js",
+    "./probe": "./src/probe.js"
   },
   "scripts": {
     "build": "node scripts/build-editor.mjs",
